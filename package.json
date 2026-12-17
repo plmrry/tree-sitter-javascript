@@ -2,7 +2,12 @@
   "name": "tree-sitter-javascript",
   "version": "0.25.0",
   "description": "JavaScript grammar for tree-sitter",
-  "repository": "https://github.com/tree-sitter/tree-sitter-javascript",
+  "keywords": [
+    "incremental",
+    "javascript",
+    "parsing",
+    "tree-sitter"
+  ],
   "license": "MIT",
   "author": {
     "name": "Max Brunsfeld",
@@ -14,14 +19,7 @@
       "email": "amaanq12@gmail.com"
     }
   ],
-  "main": "bindings/node",
-  "types": "bindings/node",
-  "keywords": [
-    "incremental",
-    "parsing",
-    "tree-sitter",
-    "javascript"
-  ],
+  "repository": "https://github.com/tree-sitter/tree-sitter-javascript",
   "files": [
     "grammar.js",
     "tree-sitter.json",
@@ -32,15 +30,61 @@
     "src/**",
     "*.wasm"
   ],
+  "type": "module",
+  "main": "bindings/node",
+  "types": "bindings/node",
+  "imports": {
+    "#/*": "./src/*"
+  },
+  "scripts": {
+    ".oxfmt": "oxfmt --write",
+    ".oxlint": "oxlint --fix --fix-dangerously",
+    ".sort-workspace-yaml": "pnpx yaml-sort --input pnpm-workspace.yaml",
+    "format": "pnpm .oxfmt && pnpm .oxlint && pnpm .sort-workspace-yaml",
+    "install": "node-gyp-build",
+    "lint": "eslint grammar.js",
+    "prestart": "tree-sitter build --wasm",
+    "start": "tree-sitter playground",
+    "test": "node --test bindings/node/*_test.js"
+  },
   "dependencies": {
-    "node-addon-api": "^8.3.1",
-    "node-gyp-build": "^4.8.4"
+    "@comark/react": "latest",
+    "@vercel/analytics": "latest",
+    "@vercel/blob": "latest",
+    "@vercel/config": "latest",
+    "@vercel/connect": "latest",
+    "@vercel/functions": "latest",
+    "@vercel/oidc": "latest",
+    "@vercel/sandbox": "latest",
+    "@vercel/speed-insights": "latest",
+    "ai": "latest",
+    "case-anything": "latest",
+    "d3": "latest",
+    "geist": "latest",
+    "node-addon-api": "latest",
+    "node-gyp-build": "latest",
+    "workflow": "latest",
+    "zod": "latest"
   },
   "devDependencies": {
-    "eslint": "^9.14.0",
-    "eslint-config-treesitter": "^1.0.2",
-    "prebuildify": "^6.0.1",
-    "tree-sitter-cli": "^0.25.8"
+    "@types/d3": "latest",
+    "@types/node": "26",
+    "@types/react": "19",
+    "@types/react-dom": "19",
+    "eslint": "latest",
+    "eslint-config-treesitter": "latest",
+    "eslint-plugin-better-tailwindcss": "latest",
+    "eslint-plugin-perfectionist": "latest",
+    "oxfmt": "latest",
+    "oxlint": "latest",
+    "oxlint-tailwindcss": "latest",
+    "oxlint-tsgolint": "latest",
+    "portless": "latest",
+    "prebuildify": "latest",
+    "tree-sitter-cli": "latest",
+    "ts-morph": "latest",
+    "turbo": "2.11.17",
+    "typescript": "latest"
   },
   "peerDependencies": {
     "tree-sitter": "^0.25.0"
@@ -50,11 +94,26 @@
       "optional": true
     }
   },
-  "scripts": {
-    "install": "node-gyp-build",
-    "lint": "eslint grammar.js",
-    "prestart": "tree-sitter build --wasm",
-    "start": "tree-sitter playground",
-    "test": "node --test bindings/node/*_test.js"
-  }
+  "devEngines": {
+    "cpu": {
+      "name": "arm64",
+      "onFail": "ignore"
+    },
+    "os": {
+      "name": "darwin",
+      "version": "27.x",
+      "onFail": "ignore"
+    },
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.x",
+      "onFail": "ignore"
+    },
+    "runtime": {
+      "name": "node",
+      "version": "26.x",
+      "onFail": "ignore"
+    }
+  },
+  "packageManager": "pnpm@12.29.0"
 }
